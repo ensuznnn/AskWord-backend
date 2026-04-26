@@ -1,0 +1,13 @@
+﻿using MediatR;
+using AskMeBackend.Application.DTOs.Comment;
+using System;
+using AskMeBackend.Application.Common.Results;
+
+namespace AskMeBackend.Application.Features.Comment.Queries.GetAllReplies
+{
+    public record GetAllRepliesQuery(
+     Guid ParentCommentId,
+     int? Page,
+     int? Size) : IRequest<Result<PagedResult<CommentResponseDto>>>;
+
+}
